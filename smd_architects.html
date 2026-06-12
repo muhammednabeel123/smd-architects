@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SMD Architects | Shafi Maliyekkal Designs, Calicut</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,200;0,300;0,400;1,200;1,300&family=Cormorant:ital,wght@0,300;1,300&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #c9a84c;
+      --gold-light: #e8c97a;
+      --dark: #0e0e0e;
+      --dark2: #161616;
+      --dark3: #1f1f1f;
+      --text: #e8e8e8;
+      --muted: #888;
+      --white: #fff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Georgia', serif;
+      background: var(--dark);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: clamp(0.8rem, 2vw, 1.2rem) clamp(1.2rem, 5vw, 4rem);
+      background: rgba(14,14,14,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+      transition: padding 0.3s;
+    }
+
+    .nav-logo {
+      font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+      letter-spacing: 0.25em; color: var(--gold);
+      font-family: 'Georgia', serif; font-weight: normal;
+      text-decoration: none; z-index: 101;
+    }
+    .nav-logo span { color: var(--white); }
+
+    nav ul {
+      list-style: none; display: flex; gap: 2.5rem;
+    }
+    nav ul a {
+      text-decoration: none; color: var(--muted);
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase;
+      transition: color 0.3s;
+      min-height: 44px; display: flex; align-items: center;
+    }
+    nav ul a:hover { color: var(--gold); }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column; justify-content: center; align-items: center;
+      width: 44px; height: 44px; cursor: pointer;
+      gap: 5px; background: none; border: none; z-index: 101;
+    }
+    .hamburger span {
+      display: block; width: 24px; height: 1.5px;
+      background: var(--gold); transition: all 0.3s;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    /* Mobile nav overlay */
+    .nav-menu {
+      display: contents;
+    }
+
+    /* ── HERO ── */
+    #hero {
+      height: 100vh; min-height: 680px;
+      position: relative;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+      background: #020202;
+    }
+
+    #three-canvas {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%; z-index: 0;
+    }
+
+    /* Gradient vignette — heavier at top/bottom so text pops */
+    .hero-vignette {
+      position: absolute; inset: 0; z-index: 1; pointer-events: none;
+      background:
+        linear-gradient(to bottom, rgba(2,2,2,0.72) 0%, transparent 30%, transparent 60%, rgba(2,2,2,0.85) 100%),
+        radial-gradient(ellipse 70% 60% at 50% 50%, transparent 20%, rgba(2,2,2,0.5) 100%);
+    }
+
+    /* ── UI layer ── */
+    .hero-ui {
+      position: relative; z-index: 2;
+      width: 100%; height: 100%;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      padding: 0 clamp(1.5rem, 5vw, 4rem);
+    }
+
+    /* ── Index number (top-left corner) ── */
+    .hero-index {
+      position: absolute; top: 7rem; left: clamp(1.5rem, 4vw, 4rem);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.7rem; font-weight: 300;
+      letter-spacing: 0.35em; color: var(--gold); opacity: 0;
+    }
+    .hero-index span { color: rgba(255,255,255,0.2); }
+
+    /* ── Location tag ── */
+    .hero-location {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: clamp(0.56rem, 0.9vw, 0.64rem);
+      font-weight: 400;
+      letter-spacing: 0.55em; text-transform: uppercase;
+      color: rgba(201,168,76,0.7);
+      margin-bottom: clamp(2rem, 4vw, 3.5rem);
+      opacity: 0;
+    }
+
+    /* ── Main heading ── */
+    .hero-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 200;
+      color: #fff;
+      text-transform: uppercase;
+      line-height: 0.88;
+      margin-bottom: clamp(1.8rem, 3vw, 2.8rem);
+      overflow: hidden;
+    }
+
+    /* "SHAFI" — smaller, wide-tracked, thinner */
+    .name-first {
+      display: block;
+      font-size: clamp(2.8rem, 7vw, 7.5rem);
+      letter-spacing: clamp(0.5em, 3vw, 1.1em);
+      font-weight: 200;
+      color: rgba(255,255,255,0.82);
+      opacity: 0; transform: translateY(40px);
+    }
+
+    /* "MALIYEKKAL" — dominant, full width */
+    .name-last {
+      display: block;
+      font-size: clamp(4.5rem, 12.5vw, 13.5rem);
+      letter-spacing: 0.05em;
+      font-weight: 300;
+      color: #fff;
+      opacity: 0; transform: translateY(50px);
+      margin-top: -0.05em;
+    }
+
+    /* ── Hairline rule ── */
+    .hero-rule {
+      display: flex; align-items: center; gap: 0; justify-content: center;
+      margin-bottom: clamp(1.2rem, 2.5vw, 2rem);
+      opacity: 0;
+      width: 100%; max-width: 700px;
+    }
+    .hero-rule-line {
+      flex: 1; height: 1px;
+      background: linear-gradient(to right, transparent, rgba(201,168,76,0.35), transparent);
+    }
+    .hero-rule-mark {
+      width: 4px; height: 4px; border: 1px solid rgba(201,168,76,0.5);
+      transform: rotate(45deg); margin: 0 1rem; flex-shrink: 0;
+    }
+
+    /* ── Tagline ── */
+    .hero-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(0.9rem, 2.2vw, 1.35rem);
+      font-weight: 300;
+      font-style: italic;
+      letter-spacing: 0.22em;
+      color: rgba(255,255,255,0.38);
+      margin-bottom: clamp(2.5rem, 4vw, 4rem);
+      opacity: 0;
+    }
+
+    /* ── CTAs — minimal text links ── */
+    .hero-actions {
+      display: flex; align-items: center;
+      gap: clamp(1.5rem, 4vw, 3rem);
+      opacity: 0;
+    }
+
+    .hero-cta-link {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: clamp(0.6rem, 1vw, 0.68rem);
+      letter-spacing: 0.4em; text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+      text-decoration: none;
+      position: relative;
+      padding-bottom: 3px;
+      transition: color 0.35s;
+    }
+    .hero-cta-link::after {
+      content: ''; position: absolute; bottom: 0; left: 0;
+      width: 0; height: 1px; background: var(--gold);
+      transition: width 0.4s ease;
+    }
+    .hero-cta-link:hover { color: #fff; }
+    .hero-cta-link:hover::after { width: 100%; }
+
+    .hero-cta-link.primary { color: var(--gold); }
+    .hero-cta-link.primary::after { background: var(--gold); }
+
+    .cta-divider {
+      width: 1px; height: 16px;
+      background: rgba(255,255,255,0.15);
+    }
+
+    /* ── Stats strip (bottom) ── */
+    .hero-stats {
+      position: absolute; bottom: 0; left: 0; right: 0; z-index: 3;
+      display: flex; justify-content: center;
+      gap: clamp(3rem, 7vw, 7rem);
+      padding: 2.2rem clamp(1.5rem, 5vw, 5rem);
+      background: linear-gradient(to top, rgba(2,2,2,0.88) 0%, transparent 100%);
+      pointer-events: none; opacity: 0;
+    }
+    .stat-item {
+      display: flex; flex-direction: column; align-items: center; gap: 0.3rem;
+    }
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-weight: 300; color: #fff;
+      letter-spacing: 0.06em; line-height: 1;
+    }
+    .stat-label {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: clamp(0.5rem, 0.85vw, 0.58rem);
+      letter-spacing: 0.32em; text-transform: uppercase;
+      color: rgba(255,255,255,0.28);
+    }
+
+    /* ── Scroll indicator ── */
+    .scroll-hint {
+      position: absolute; bottom: 5.5rem; right: clamp(1.5rem, 4vw, 4rem);
+      z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 0.6rem;
+      color: rgba(255,255,255,0.2);
+      font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 0.5rem;
+      letter-spacing: 0.4em; text-transform: uppercase;
+      pointer-events: none; opacity: 0;
+    }
+    .scroll-line {
+      width: 1px; height: 48px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scroll-pulse 2.5s ease-in-out infinite;
+    }
+    @keyframes scroll-pulse {
+      0%, 100% { opacity: 0.2; transform: scaleY(0.7) translateY(-4px); }
+      50% { opacity: 1; transform: scaleY(1) translateY(0); }
+    }
+
+    /* ── Mobile ── */
+    @media (max-width: 768px) {
+      .name-first { font-size: clamp(2.2rem, 9vw, 4rem); letter-spacing: 0.4em; }
+      .name-last  { font-size: clamp(3.5rem, 14vw, 6rem); }
+      .hero-stats { gap: 2rem; }
+      .scroll-hint { display: none; }
+      .hero-index  { display: none; }
+    }
+
+    /* ── TICKER ── */
+    .ticker-wrap {
+      background: var(--gold); padding: 0.7rem 0; overflow: hidden;
+    }
+    .ticker {
+      display: flex; animation: ticker 25s linear infinite;
+      white-space: nowrap;
+    }
+    .ticker span {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--dark); padding: 0 3rem;
+    }
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ── SECTION COMMON ── */
+    section { padding: clamp(4rem, 8vw, 7rem) clamp(1.2rem, 5vw, 4rem); }
+
+    .section-tag {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.68rem; letter-spacing: 0.35em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1.2rem; display: block;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 3.2rem);
+      font-weight: normal; color: var(--white);
+      line-height: 1.15; margin-bottom: 1.5rem;
+    }
+    .section-line {
+      width: 50px; height: 1px; background: var(--gold); margin-bottom: 2.5rem;
+    }
+
+    /* ── ABOUT ── */
+    #about { background: var(--dark2); }
+
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+      align-items: center; max-width: 1100px; margin: 0 auto;
+    }
+    .about-text p {
+      font-size: clamp(0.9rem, 2vw, 1.05rem); line-height: 1.9; color: #bbb;
+      margin-bottom: 1.5rem;
+    }
+    .about-highlight {
+      font-size: clamp(1rem, 2.5vw, 1.3rem); color: var(--white);
+      border-left: 3px solid var(--gold); padding-left: 1.5rem;
+      font-style: italic; margin: 2.5rem 0;
+      line-height: 1.7;
+    }
+
+    .founder-card {
+      background: var(--dark3); border: 1px solid rgba(201,168,76,0.2);
+      padding: 2.5rem; position: relative; overflow: hidden;
+    }
+    .founder-card::before {
+      content: ''; position: absolute; top: 0; right: 0;
+      width: 80px; height: 80px;
+      background: linear-gradient(135deg, var(--gold) 0%, transparent 60%);
+      opacity: 0.12;
+    }
+    .founder-initial {
+      width: 70px; height: 70px; background: var(--gold);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem; color: var(--dark); margin-bottom: 1.5rem;
+      font-weight: bold;
+    }
+    .founder-name { font-size: 1.3rem; color: var(--white); margin-bottom: 0.3rem; }
+    .founder-role {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1.5rem;
+    }
+    .founder-bio { font-size: 0.92rem; line-height: 1.8; color: #999; }
+
+    /* ── SERVICES ── */
+    #services { background: var(--dark); }
+
+    .services-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+      max-width: 1100px; margin: 3rem auto 0;
+    }
+    .service-card {
+      background: var(--dark3); border: 1px solid rgba(201,168,76,0.1);
+      padding: 2.8rem 2.2rem;
+      transition: border-color 0.3s, transform 0.3s;
+      cursor: default;
+    }
+    .service-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+    .service-icon { width: 50px; height: 50px; margin-bottom: 1.8rem; opacity: 0.8; }
+    .service-num {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.65rem; letter-spacing: 0.3em;
+      color: var(--gold); margin-bottom: 0.8rem;
+    }
+    .service-name { font-size: 1.3rem; color: var(--white); margin-bottom: 1rem; font-weight: normal; }
+    .service-desc {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.88rem; line-height: 1.8; color: var(--muted);
+    }
+
+    /* ── PORTFOLIO ── */
+    #portfolio { background: var(--dark2); }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      max-width: 1200px; margin: 3rem auto 0;
+      background: rgba(201,168,76,0.08);
+    }
+    .portfolio-item {
+      position: relative; overflow: hidden;
+      aspect-ratio: 4/3;
+      background: var(--dark3);
+      cursor: pointer;
+    }
+    .portfolio-item:first-child { grid-column: span 2; }
+    .portfolio-bg {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, var(--dark3) 0%, #2a2a2a 100%);
+      transition: transform 0.5s;
+    }
+    .portfolio-item:hover .portfolio-bg { transform: scale(1.03); }
+    .portfolio-pattern {
+      position: absolute; inset: 0; opacity: 0.06;
+      background-image: repeating-linear-gradient(
+        45deg, var(--gold) 0, var(--gold) 1px, transparent 0, transparent 50%
+      );
+      background-size: 12px 12px;
+    }
+    .portfolio-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(14,14,14,0.92) 0%, transparent 60%);
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: clamp(1rem, 3vw, 2rem);
+    }
+    .portfolio-cat {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.62rem; letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 0.4rem;
+    }
+    .portfolio-title { font-size: clamp(0.9rem, 2vw, 1.1rem); color: var(--white); font-weight: normal; }
+
+    /* ── PROCESS ── */
+    #process { background: var(--dark); }
+
+    .process-steps {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 2rem; max-width: 1100px; margin: 3rem auto 0;
+      position: relative;
+    }
+    .process-steps::before {
+      content: ''; position: absolute;
+      top: 2rem; left: 10%; right: 10%;
+      height: 1px; background: linear-gradient(to right, transparent, var(--gold), transparent);
+      opacity: 0.3;
+    }
+    .process-step { text-align: center; padding: 2rem 1rem; }
+    .step-num {
+      width: 50px; height: 50px; border: 1px solid var(--gold);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1.5rem;
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.8rem; color: var(--gold);
+      background: var(--dark);
+      position: relative; z-index: 1;
+    }
+    .step-name { font-size: 1rem; color: var(--white); margin-bottom: 0.8rem; }
+    .step-desc {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.83rem; line-height: 1.7; color: var(--muted);
+    }
+
+    /* ── QUOTE ── */
+    #quote {
+      background: var(--dark3); text-align: center;
+      padding: clamp(3rem, 6vw, 6rem) clamp(1.2rem, 5vw, 4rem);
+      border-top: 1px solid rgba(201,168,76,0.1);
+      border-bottom: 1px solid rgba(201,168,76,0.1);
+    }
+    blockquote {
+      max-width: 700px; margin: 0 auto;
+      font-size: clamp(1.1rem, 3vw, 1.8rem);
+      font-style: italic; line-height: 1.6;
+      color: var(--white);
+    }
+    blockquote::before, blockquote::after {
+      content: '"'; color: var(--gold); font-size: 4rem;
+      line-height: 0; vertical-align: -1rem;
+    }
+    cite {
+      display: block; margin-top: 2rem;
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--gold); font-style: normal;
+    }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--dark2); }
+
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+      max-width: 1100px; margin: 3rem auto 0;
+    }
+    .contact-info h3 { font-size: 1.1rem; color: var(--white); margin-bottom: 2rem; font-weight: normal; }
+    .contact-item { display: flex; gap: 1rem; margin-bottom: 1.5rem; align-items: flex-start; }
+    .contact-icon { width: 18px; margin-top: 3px; color: var(--gold); flex-shrink: 0; }
+    .contact-label {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 0.3rem;
+    }
+    .contact-val { font-size: 0.95rem; color: var(--text); line-height: 1.5; }
+    .contact-val a { color: var(--text); text-decoration: none; transition: color 0.3s; }
+    .contact-val a:hover { color: var(--gold); }
+
+    .social-links { display: flex; gap: 1rem; margin-top: 2rem; }
+    .social-link {
+      display: flex; align-items: center; justify-content: center;
+      width: 44px; height: 44px;
+      border: 1px solid rgba(201,168,76,0.3);
+      color: var(--muted); text-decoration: none;
+      transition: border-color 0.3s, color 0.3s, background 0.3s;
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.6rem; letter-spacing: 0.1em;
+    }
+    .social-link:hover { border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,0.05); }
+
+    /* ── FORM ── */
+    form { display: flex; flex-direction: column; gap: 1.2rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+    label {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--gold);
+    }
+    input, textarea, select {
+      background: var(--dark3); border: 1px solid rgba(255,255,255,0.08);
+      color: var(--text); padding: 0.9rem 1rem;
+      font-family: 'Helvetica Neue', sans-serif; font-size: 0.9rem;
+      outline: none; transition: border-color 0.3s;
+      border-radius: 0;
+      min-height: 44px;
+    }
+    input:focus, textarea:focus, select:focus { border-color: var(--gold); }
+    textarea { resize: vertical; min-height: 120px; }
+    select option { background: var(--dark3); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    button[type="submit"] {
+      background: var(--gold); color: var(--dark);
+      border: none; padding: 1rem 2.5rem;
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase;
+      cursor: pointer; transition: background 0.3s, transform 0.2s;
+      align-self: flex-start; margin-top: 0.5rem;
+      min-height: 44px;
+    }
+    button[type="submit"]:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark); border-top: 1px solid rgba(201,168,76,0.1);
+      padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1.2rem, 5vw, 4rem);
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-logo { font-size: 1.1rem; letter-spacing: 0.25em; color: var(--gold); }
+    .footer-logo span { color: var(--white); }
+    .footer-copy {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.7rem; color: var(--muted);
+      letter-spacing: 0.1em;
+    }
+    .footer-links { display: flex; gap: 2rem; }
+    .footer-links a {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--muted); text-decoration: none; transition: color 0.3s;
+      min-height: 44px; display: flex; align-items: center;
+    }
+    .footer-links a:hover { color: var(--gold); }
+
+    /* ── TABLET (≤900px) ── */
+    @media (max-width: 900px) {
+      .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .portfolio-grid { grid-template-columns: 1fr 1fr; }
+      .portfolio-item:first-child { grid-column: span 2; }
+      .process-steps { grid-template-columns: 1fr 1fr; }
+      .process-steps::before { display: none; }
+    }
+
+    /* ── MOBILE (≤768px) ── */
+    @media (max-width: 768px) {
+      /* Hamburger on mobile */
+      .hamburger { display: flex; }
+
+      .nav-menu {
+        display: block;
+        position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+        background: rgba(14,14,14,0.97);
+        z-index: 99;
+        display: flex; align-items: center; justify-content: center;
+        transform: translateX(100%);
+        transition: transform 0.35s ease;
+      }
+      .nav-menu.open { transform: translateX(0); }
+
+      nav ul {
+        flex-direction: column; gap: 0; align-items: center;
+        text-align: center;
+      }
+      nav ul li { width: 100%; }
+      nav ul a {
+        font-size: 1.2rem; letter-spacing: 0.2em;
+        display: flex; align-items: center; justify-content: center;
+        padding: 1.2rem 2rem; min-height: 56px;
+        border-bottom: 1px solid rgba(201,168,76,0.08);
+      }
+
+      /* Hero */
+      .hero-stats {
+        flex-direction: column; align-items: center;
+        gap: 1.5rem; bottom: 3rem;
+      }
+      .hero-stats .stat-item {
+        display: flex; align-items: center; gap: 1rem;
+      }
+      .hero-stats .stat-num { font-size: 1.6rem; }
+
+      /* Grids to single column */
+      .services-grid { grid-template-columns: 1fr; }
+      .portfolio-grid { grid-template-columns: 1fr; }
+      .portfolio-item:first-child { grid-column: span 1; }
+      .process-steps { grid-template-columns: 1fr; gap: 1.5rem; }
+
+      /* Form row */
+      .form-row { grid-template-columns: 1fr; }
+
+      /* Footer */
+      footer { flex-direction: column; text-align: center; }
+      .footer-links { justify-content: center; }
+
+      /* Contact info */
+      .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+
+      /* About */
+      .about-grid { gap: 2.5rem; }
+
+      /* Section padding */
+      section { padding: 3.5rem 1.2rem; }
+    }
+
+    /* ── SMALL MOBILE (≤480px) ── */
+    @media (max-width: 480px) {
+      .hero-title em { letter-spacing: 0.2em; }
+      .services-grid, .portfolio-grid { gap: 1rem; }
+      .service-card { padding: 2rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">SMD<span> Architects</span></a>
+
+  <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+
+  <div class="nav-menu" id="nav-menu">
+    <ul>
+      <li><a href="#about" class="nav-link">About</a></li>
+      <li><a href="#services" class="nav-link">Services</a></li>
+      <li><a href="#portfolio" class="nav-link">Projects</a></li>
+      <li><a href="#process" class="nav-link">Process</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="three-canvas"></canvas>
+  <div class="hero-vignette"></div>
+
+  <div class="hero-ui">
+    <!-- Corner index -->
+    <div class="hero-index" id="h-index">01 <span>/ Studio</span></div>
+
+    <!-- Location eyebrow -->
+    <p class="hero-location" id="h-loc">Calicut &nbsp;·&nbsp; Kerala &nbsp;·&nbsp; Est. 2014</p>
+
+    <!-- Name heading -->
+    <h1 class="hero-name" id="h-name">
+      <span class="name-first" id="h-first">Shafi</span>
+      <span class="name-last"  id="h-last">Maliyekkal</span>
+    </h1>
+
+    <!-- Hairline rule with diamond -->
+    <div class="hero-rule" id="h-rule">
+      <div class="hero-rule-line"></div>
+      <div class="hero-rule-mark"></div>
+      <div class="hero-rule-line"></div>
+    </div>
+
+    <!-- Tagline -->
+    <p class="hero-tagline" id="h-tagline">Architecture &amp; Interiors</p>
+
+    <!-- Text-link CTAs -->
+    <div class="hero-actions" id="h-actions">
+      <a href="#portfolio" class="hero-cta-link primary">View Work</a>
+      <div class="cta-divider"></div>
+      <a href="#contact"  class="hero-cta-link">Enquire</a>
+    </div>
+  </div>
+
+  <!-- Stats strip -->
+  <div class="hero-stats" id="h-stats">
+    <div class="stat-item">
+      <span class="stat-num">10+</span>
+      <span class="stat-label">Years</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">150+</span>
+      <span class="stat-label">Projects</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">3</span>
+      <span class="stat-label">Disciplines</span>
+    </div>
+  </div>
+
+  <div class="scroll-hint" id="h-scroll">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span>Architecture</span><span>·</span>
+    <span>Interior Design</span><span>·</span>
+    <span>Landscape Design</span><span>·</span>
+    <span>Calicut &amp; Kerala</span><span>·</span>
+    <span>Residential &amp; Commercial</span><span>·</span>
+    <span>Concept to Completion</span><span>·</span>
+    <span>Architecture</span><span>·</span>
+    <span>Interior Design</span><span>·</span>
+    <span>Landscape Design</span><span>·</span>
+    <span>Calicut &amp; Kerala</span><span>·</span>
+    <span>Residential &amp; Commercial</span><span>·</span>
+    <span>Concept to Completion</span><span>·</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-text">
+      <span class="section-tag">Who We Are</span>
+      <h2 class="section-title">Design with Purpose,<br>Built to Last</h2>
+      <div class="section-line"></div>
+      <p>SMD — Shafi Maliyekkal Designs — is a Calicut-based architecture and design studio with a reputation for translating vision into built reality. Founded by architect Shafi Maliyekkal, the studio works across residential, commercial, and landscape projects throughout Kerala.</p>
+      <p>Every project begins with listening. We invest time understanding how clients live, work, and dream — then we design spaces that serve those lives with elegance and efficiency.</p>
+      <div class="about-highlight">
+        "Great architecture is not just about beautiful spaces — it's about spaces that make life more beautiful."
+      </div>
+      <p>Based in Ramanattukara, near Bank of Baroda, Calicut, we serve clients across Kozhikode and the wider Malabar region.</p>
+    </div>
+
+    <div class="founder-card">
+      <div class="founder-initial">S</div>
+      <div class="founder-name">Shafi Maliyekkal</div>
+      <div class="founder-role">Founder &amp; Principal Architect</div>
+      <p class="founder-bio">Shafi Maliyekkal brings a considered, client-centred approach to every project. With deep roots in Kerala's architectural traditions and fluency in contemporary design language, he leads SMD with a commitment to quality, craft, and timely delivery. His work spans private residences, commercial interiors, and curated outdoor environments.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div style="max-width: 1100px; margin: 0 auto;">
+    <span class="section-tag">What We Do</span>
+    <h2 class="section-title">Our Services</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="services-grid">
+
+    <div class="service-card">
+      <svg class="service-icon" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="5" y="20" width="40" height="25" stroke="#c9a84c" stroke-width="1.2"/>
+        <path d="M5 20 L25 5 L45 20" stroke="#c9a84c" stroke-width="1.2"/>
+        <rect x="19" y="30" width="12" height="15" stroke="#c9a84c" stroke-width="1"/>
+        <line x1="25" y1="5" x2="25" y2="2" stroke="#c9a84c" stroke-width="1"/>
+      </svg>
+      <div class="service-num">01</div>
+      <h3 class="service-name">Architecture</h3>
+      <p class="service-desc">Full architectural services from site analysis and concept design through working drawings, approvals, and construction supervision. Residential villas, apartments, and commercial buildings.</p>
+    </div>
+
+    <div class="service-card">
+      <svg class="service-icon" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="5" y="5" width="40" height="40" stroke="#c9a84c" stroke-width="1.2"/>
+        <rect x="12" y="12" width="12" height="15" stroke="#c9a84c" stroke-width="1"/>
+        <rect x="28" y="12" width="12" height="8" stroke="#c9a84c" stroke-width="1"/>
+        <rect x="28" y="24" width="12" height="8" stroke="#c9a84c" stroke-width="1"/>
+        <line x1="12" y1="32" x2="24" y2="32" stroke="#c9a84c" stroke-width="1"/>
+        <line x1="12" y1="36" x2="24" y2="36" stroke="#c9a84c" stroke-width="1"/>
+      </svg>
+      <div class="service-num">02</div>
+      <h3 class="service-name">Interior Design</h3>
+      <p class="service-desc">Thoughtfully designed interiors that balance aesthetics, functionality, and budget. Living spaces, kitchens, offices, retail — every detail considered, every material chosen with intention.</p>
+    </div>
+
+    <div class="service-card">
+      <svg class="service-icon" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="25" cy="38" rx="20" ry="5" stroke="#c9a84c" stroke-width="1"/>
+        <path d="M15 38 Q15 25 25 15 Q35 25 35 38" stroke="#c9a84c" stroke-width="1.2" fill="none"/>
+        <circle cx="20" cy="28" r="3" stroke="#c9a84c" stroke-width="1"/>
+        <circle cx="30" cy="25" r="2" stroke="#c9a84c" stroke-width="1"/>
+        <path d="M8 38 Q10 30 15 28" stroke="#c9a84c" stroke-width="1" fill="none"/>
+        <path d="M42 38 Q40 32 36 30" stroke="#c9a84c" stroke-width="1" fill="none"/>
+      </svg>
+      <div class="service-num">03</div>
+      <h3 class="service-name">Landscape Design</h3>
+      <p class="service-desc">Outdoor environments designed to complement the architecture and enhance the quality of life — gardens, courtyards, terraces, and hardscape elements crafted for Kerala's climate.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div style="max-width: 1200px; margin: 0 auto;">
+    <span class="section-tag">Selected Work</span>
+    <h2 class="section-title">Recent Projects</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="portfolio-grid">
+
+    <div class="portfolio-item">
+      <div class="portfolio-bg" style="background: linear-gradient(135deg, #1a1a1a 0%, #2d2010 100%);"></div>
+      <div class="portfolio-pattern"></div>
+      <div class="portfolio-overlay">
+        <span class="portfolio-cat">Residential Architecture</span>
+        <h3 class="portfolio-title">Contemporary Kerala Villa, Kozhikode</h3>
+      </div>
+    </div>
+
+    <div class="portfolio-item">
+      <div class="portfolio-bg" style="background: linear-gradient(135deg, #121820 0%, #1e2830 100%);"></div>
+      <div class="portfolio-pattern"></div>
+      <div class="portfolio-overlay">
+        <span class="portfolio-cat">Interior Design</span>
+        <h3 class="portfolio-title">Corporate Office Interior, Calicut City</h3>
+      </div>
+    </div>
+
+    <div class="portfolio-item">
+      <div class="portfolio-bg" style="background: linear-gradient(135deg, #1a1510 0%, #2a2015 100%);"></div>
+      <div class="portfolio-pattern"></div>
+      <div class="portfolio-overlay">
+        <span class="portfolio-cat">Residential Architecture</span>
+        <h3 class="portfolio-title">Apartment Complex, Ramanattukara</h3>
+      </div>
+    </div>
+
+    <div class="portfolio-item">
+      <div class="portfolio-bg" style="background: linear-gradient(135deg, #101a12 0%, #162018 100%);"></div>
+      <div class="portfolio-pattern"></div>
+      <div class="portfolio-overlay">
+        <span class="portfolio-cat">Landscape Design</span>
+        <h3 class="portfolio-title">Private Courtyard Garden, Malappuram</h3>
+      </div>
+    </div>
+
+    <div class="portfolio-item">
+      <div class="portfolio-bg" style="background: linear-gradient(135deg, #18121a 0%, #251a28 100%);"></div>
+      <div class="portfolio-pattern"></div>
+      <div class="portfolio-overlay">
+        <span class="portfolio-cat">Interior Design</span>
+        <h3 class="portfolio-title">Retail Showroom Interior, Kozhikode</h3>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div style="max-width: 1100px; margin: 0 auto;">
+    <span class="section-tag">How We Work</span>
+    <h2 class="section-title">Our Process</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="process-steps">
+    <div class="process-step">
+      <div class="step-num">01</div>
+      <h3 class="step-name">Discover</h3>
+      <p class="step-desc">Deep-dive consultation to understand your vision, needs, budget, and timeline.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">02</div>
+      <h3 class="step-name">Concept</h3>
+      <p class="step-desc">Spatial concepts, mood boards, and preliminary drawings that bring your brief to life.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">03</div>
+      <h3 class="step-name">Develop</h3>
+      <p class="step-desc">Detailed design, material selection, working drawings, and permit approvals.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">04</div>
+      <h3 class="step-name">Deliver</h3>
+      <p class="step-desc">On-site supervision and quality control until the project is complete and yours.</p>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<section id="quote">
+  <blockquote>
+    Architecture is the learned game, correct and magnificent, of forms assembled in the light.
+    <cite>— SMD Philosophy · Calicut, Kerala</cite>
+  </blockquote>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-grid">
+    <div class="contact-info">
+      <span class="section-tag">Get In Touch</span>
+      <h2 class="section-title">Let's Build<br>Something Great</h2>
+      <div class="section-line"></div>
+      <h3>SMD — Shafi Maliyekkal Designs</h3>
+
+      <div class="contact-item">
+        <svg class="contact-icon" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9 1C6.24 1 4 3.24 4 6c0 4 5 11 5 11s5-7 5-11c0-2.76-2.24-5-5-5zm0 6.5A1.5 1.5 0 1 1 9 4a1.5 1.5 0 0 1 0 3.5z" fill="#c9a84c"/>
+        </svg>
+        <div>
+          <div class="contact-label">Address</div>
+          <div class="contact-val">Near Bank of Baroda<br>Ramanattukara, Calicut (Kozhikode)<br>Kerala, India</div>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <svg class="contact-icon" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M3.6 1h3l1.4 3.5-1.75 1.05a9.75 9.75 0 0 0 5.2 5.2L12.5 9l3.5 1.4v3C16 15.33 14.33 17 12 17 6.48 17 1 11.52 1 6c0-2.33 1.67-4 3.6-5z" stroke="#c9a84c" stroke-width="1.2" fill="none"/>
+        </svg>
+        <div>
+          <div class="contact-label">Phone / WhatsApp</div>
+          <div class="contact-val">
+            <a href="tel:+919847292992">+91 98472 92992</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <svg class="contact-icon" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="1" y="3" width="16" height="12" rx="1" stroke="#c9a84c" stroke-width="1.2"/>
+          <path d="M1 5l8 5 8-5" stroke="#c9a84c" stroke-width="1.2"/>
+        </svg>
+        <div>
+          <div class="contact-label">Instagram</div>
+          <div class="contact-val">
+            <a href="https://instagram.com/smdarchitecture" target="_blank">@smdarchitecture</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="social-links">
+        <a href="https://instagram.com/smdarchitecture" target="_blank" class="social-link">IG</a>
+        <a href="https://wa.me/919847292992" target="_blank" class="social-link">WA</a>
+        <a href="tel:+919847292992" class="social-link">☎</a>
+      </div>
+    </div>
+
+    <div>
+      <form onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" placeholder="Your name" required />
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" name="phone" placeholder="+91 XXXXX XXXXX" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required />
+        </div>
+        <div class="form-group">
+          <label for="service">Service Interested In</label>
+          <select id="service" name="service">
+            <option value="">Select a service</option>
+            <option>Architecture</option>
+            <option>Interior Design</option>
+            <option>Landscape Design</option>
+            <option>Full Project (Multiple Services)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Project Details</label>
+          <textarea id="message" name="message" placeholder="Tell us about your project — location, type, approximate size, timeline..."></textarea>
+        </div>
+        <button type="submit">Send Enquiry</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">SMD<span> Architects</span></div>
+  <div class="footer-copy">© 2024 Shafi Maliyekkal Designs · Calicut, Kerala</div>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<!-- THREE.JS + GSAP CDN -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+<script>
+/* ══════════════════════════════════════════════════════
+   INFINITE PERSPECTIVE GRID — Foster + Partners aesthetic
+   ══════════════════════════════════════════════════════ */
+(function() {
+  const canvas = document.getElementById('three-canvas');
+  if (!canvas || !window.THREE) return;
+
+  /* ── Renderer ── */
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.8));
+  renderer.setClearColor(0x030303, 1);
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.0;
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x030303);
+  scene.fog = new THREE.FogExp2(0x030303, 0.022);
+
+  /* ── Camera ── */
+  const camera = new THREE.PerspectiveCamera(52, 1, 0.1, 300);
+  // Low angle, looking toward the horizon
+  camera.position.set(0, 6, 32);
+  camera.lookAt(0, 0, -80);
+
+  function resize() {
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    if (!w || !h) return;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  /* ──────────────────────────────────────────
+     INFINITE PERSPECTIVE GRID
+  ────────────────────────────────────────── */
+  const GRID_SIZE = 260;
+  const GRID_DIV  = 65;   // 65 divisions → 4-unit cells
+  const CELL      = GRID_SIZE / GRID_DIV;  // 4 units
+
+  // Primary grid — gold lines
+  const gridMatPrimary = new THREE.LineBasicMaterial({
+    color: 0xc9a84c,
+    transparent: true,
+    opacity: 0.22,
+  });
+  // Sub-grid — dimmer
+  const gridMatSub = new THREE.LineBasicMaterial({
+    color: 0x7a6030,
+    transparent: true,
+    opacity: 0.10,
+  });
+
+  function buildGridLines(size, divisions, mat, subDiv) {
+    const step = size / divisions;
+    const half = size / 2;
+    const verts = [];
+    for (let i = 0; i <= divisions; i++) {
+      const p = -half + i * step;
+      // Line along Z (into horizon)
+      verts.push(p, 0, -half,  p, 0, half);
+      // Line along X
+      verts.push(-half, 0, p,  half, 0, p);
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3));
+    return new THREE.LineSegments(geo, mat);
+  }
+
+  const gridPrimary = buildGridLines(GRID_SIZE, GRID_DIV, gridMatPrimary);
+  gridPrimary.position.y = 0;
+  scene.add(gridPrimary);
+
+  // Finer sub-grid (4× finer, much dimmer)
+  const gridSub = buildGridLines(GRID_SIZE, GRID_DIV * 4, gridMatSub);
+  gridSub.position.y = 0;
+  scene.add(gridSub);
+
+  // Horizon accent line (bright gold line at the vanishing point)
+  const horizonGeo = new THREE.BufferGeometry();
+  horizonGeo.setAttribute('position', new THREE.Float32BufferAttribute([
+    -130, 0, -130,  130, 0, -130
+  ], 3));
+  const horizonLine = new THREE.LineSegments(horizonGeo,
+    new THREE.LineBasicMaterial({ color: 0xc9a84c, transparent: true, opacity: 0.55 }));
+  scene.add(horizonLine);
+
+  /* ──────────────────────────────────────────
+     VOLUMETRIC LIGHT BEAM (simulated)
+  ────────────────────────────────────────── */
+  // Wide cone from top-center going down, additive blend
+  const beamGeo = new THREE.CylinderGeometry(0.05, 22, 60, 6, 1, true);
+  const beamMat = new THREE.MeshBasicMaterial({
+    color: 0xfff5d0,
+    transparent: true,
+    opacity: 0.028,
+    side: THREE.BackSide,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+  });
+  const beam = new THREE.Mesh(beamGeo, beamMat);
+  beam.position.set(0, 30, -20);
+  scene.add(beam);
+
+  // Secondary wider beam
+  const beam2 = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.1, 40, 80, 6, 1, true),
+    new THREE.MeshBasicMaterial({
+      color: 0xfff0c0,
+      transparent: true, opacity: 0.012,
+      side: THREE.BackSide, depthWrite: false,
+      blending: THREE.AdditiveBlending,
+    })
+  );
+  beam2.position.set(0, 40, -30);
+  scene.add(beam2);
+
+  /* ──────────────────────────────────────────
+     FLOATING DUST PARTICLES
+  ────────────────────────────────────────── */
+  const PARTICLE_COUNT = 1200;
+  const pPos  = new Float32Array(PARTICLE_COUNT * 3);
+  const pVel  = new Float32Array(PARTICLE_COUNT * 3);
+
+  for (let i = 0; i < PARTICLE_COUNT; i++) {
+    // Distribute across the scene volume
+    pPos[i*3+0] = (Math.random() - 0.5) * 100;
+    pPos[i*3+1] = Math.random() * 28 + 0.5;
+    pPos[i*3+2] = (Math.random() - 0.5) * 120 - 20;
+    // Drift velocity
+    pVel[i*3+0] = (Math.random() - 0.5) * 0.008;
+    pVel[i*3+1] = (Math.random() - 0.5) * 0.004;
+    pVel[i*3+2] = -0.015 - Math.random() * 0.01; // drift toward camera
+  }
+
+  const pGeo = new THREE.BufferGeometry();
+  pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+
+  const pMat = new THREE.PointsMaterial({
+    color: 0xfff8e0,
+    size: 0.06,
+    transparent: true,
+    opacity: 0.55,
+    sizeAttenuation: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+  });
+  const particles = new THREE.Points(pGeo, pMat);
+  scene.add(particles);
+
+  /* ──────────────────────────────────────────
+     MOUSE + DOLLY ANIMATION
+  ────────────────────────────────────────── */
+  let mouseX = 0, mouseY = 0;
+  let camTargetX = 0, camTargetY = 6;
+  let camBaseZ = 32;
+  const DOLLY_SPEED = 0.045;
+
+  window.addEventListener('mousemove', e => {
+    mouseX = (e.clientX / window.innerWidth  - 0.5) * 2;
+    mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+    camTargetX = mouseX * 5;
+    camTargetY = 6 - mouseY * 2.5;
+  });
+
+  /* ──────────────────────────────────────────
+     RENDER LOOP
+  ────────────────────────────────────────── */
+  let t = 0;
+
+  function animate() {
+    requestAnimationFrame(animate);
+    t += 0.01;
+
+    // ── Camera dolly (moves forward, loops seamlessly) ──
+    camBaseZ -= DOLLY_SPEED;
+    if (camBaseZ < 32 - CELL) camBaseZ += CELL; // seamless grid loop
+
+    camera.position.x += (camTargetX - camera.position.x) * 0.025;
+    camera.position.y += (camTargetY - camera.position.y) * 0.025;
+    camera.position.z = camBaseZ;
+
+    // Camera always looks toward vanishing point with slight mouse-based tilt
+    camera.lookAt(
+      camera.position.x * 0.08,
+      -1 + mouseY * 0.5,
+      -80
+    );
+
+    // ── Particle drift ──
+    for (let i = 0; i < PARTICLE_COUNT; i++) {
+      pPos[i*3+0] += pVel[i*3+0];
+      pPos[i*3+1] += pVel[i*3+1];
+      pPos[i*3+2] += pVel[i*3+2];
+
+      // Recycle particles that drift too close
+      if (pPos[i*3+2] > 35) {
+        pPos[i*3+2] = -100;
+        pPos[i*3+0] = (Math.random() - 0.5) * 100;
+        pPos[i*3+1] = Math.random() * 26 + 0.5;
+      }
+      // Float up/down
+      if (pPos[i*3+1] < 0.3) pVel[i*3+1] = Math.abs(pVel[i*3+1]);
+      if (pPos[i*3+1] > 28) pVel[i*3+1] = -Math.abs(pVel[i*3+1]);
+    }
+    pGeo.attributes.position.needsUpdate = true;
+
+    // ── Beam pulse ──
+    beam.material.opacity  = 0.022 + Math.sin(t * 0.5) * 0.006;
+    beam2.material.opacity = 0.010 + Math.sin(t * 0.38) * 0.003;
+
+    // ── Grid opacity breathe ──
+    gridMatPrimary.opacity = 0.20 + Math.sin(t * 0.3) * 0.04;
+
+    renderer.render(scene, camera);
+  }
+  animate();
+})();
+
+/* ── end Three.js ── */
+
+/* ══════════════════════════════════════
+   GSAP INTRO + SCROLL ANIMATIONS
+   ══════════════════════════════════════ */
+(function() {
+  if (!window.gsap) return;
+
+  /* Ensure initial hidden states */
+  gsap.set(['#h-index','#h-loc','#h-tagline','#h-rule',
+            '#h-actions','#h-stats','#h-scroll'], {
+    opacity: 0
+  });
+  gsap.set('#h-first', { opacity: 0, y: 40, skewY: 1.5 });
+  gsap.set('#h-last',  { opacity: 0, y: 55, skewY: 1 });
+
+  /* Master timeline */
+  const tl = gsap.timeline({ delay: 0.2 });
+
+  /* 1. Corner index */
+  tl.to('#h-index', { opacity: 1, duration: 0.7, ease: 'power2.out' });
+
+  /* 2. Location */
+  tl.to('#h-loc', { opacity: 1, duration: 0.8, ease: 'power2.out' }, '-=0.3');
+
+  /* 3. SHAFI — rises from below with slight skew */
+  tl.to('#h-first', {
+    opacity: 1, y: 0, skewY: 0,
+    duration: 1.1, ease: 'expo.out'
+  }, '-=0.2');
+
+  /* 4. MALIYEKKAL — half-beat later, bigger move */
+  tl.to('#h-last', {
+    opacity: 1, y: 0, skewY: 0,
+    duration: 1.3, ease: 'expo.out'
+  }, '-=0.85');
+
+  /* 5. Hairline rule expands from center */
+  tl.fromTo('#h-rule',
+    { opacity: 0, scaleX: 0 },
+    { opacity: 1, scaleX: 1, duration: 0.9, ease: 'power3.out',
+      transformOrigin: 'center center' },
+    '-=0.6');
+
+  /* 6. Tagline */
+  tl.to('#h-tagline', {
+    opacity: 1, duration: 0.8, ease: 'power2.out'
+  }, '-=0.4');
+
+  /* 7. CTAs */
+  tl.to('#h-actions', {
+    opacity: 1, duration: 0.7, ease: 'power2.out'
+  }, '-=0.35');
+
+  /* 8. Stats strip + scroll hint */
+  tl.to(['#h-stats', '#h-scroll'], {
+    opacity: 1, duration: 1.0, stagger: 0.2, ease: 'power2.out'
+  }, '-=0.3');
+
+  /* ── Cinematic scroll parallax ── */
+  window.addEventListener('scroll', () => {
+    const sy = window.scrollY;
+    const heroH = document.getElementById('hero').clientHeight;
+    const p = Math.min(sy / heroH, 1);
+
+    /* Name rises and fades as user scrolls */
+    gsap.to('#h-name', {
+      y: p * -80, opacity: 1 - p * 1.6,
+      duration: 0.05, ease: 'none', overwrite: 'auto'
+    });
+    /* Supporting elements lag slightly */
+    gsap.to('#h-loc, #h-rule, #h-tagline, #h-actions', {
+      y: p * -45, opacity: 1 - p * 2,
+      duration: 0.05, ease: 'none', overwrite: 'auto'
+    });
+  });
+})();
+
+/* ── HAMBURGER MENU ── */
+const hamburger = document.getElementById('hamburger');
+const navMenu = document.getElementById('nav-menu');
+
+hamburger.addEventListener('click', () => {
+  const isOpen = navMenu.classList.toggle('open');
+  hamburger.classList.toggle('open', isOpen);
+  hamburger.setAttribute('aria-expanded', isOpen);
+  document.body.style.overflow = isOpen ? 'hidden' : '';
+});
+
+document.querySelectorAll('.nav-link').forEach(link => {
+  link.addEventListener('click', () => {
+    navMenu.classList.remove('open');
+    hamburger.classList.remove('open');
+    hamburger.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  });
+});
+
+/* ── NAV SHRINK ON SCROLL ── */
+window.addEventListener('scroll', () => {
+  const nav = document.querySelector('nav');
+  if (window.scrollY > 80) {
+    nav.style.paddingTop = '0.6rem';
+    nav.style.paddingBottom = '0.6rem';
+    nav.style.borderBottomColor = 'rgba(201,168,76,0.25)';
+  } else {
+    nav.style.paddingTop = '';
+    nav.style.paddingBottom = '';
+    nav.style.borderBottomColor = 'rgba(201,168,76,0.15)';
+  }
+});
+
+/* ── FADE IN ON SCROLL ── */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.service-card, .portfolio-item, .process-step, .founder-card').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(20px)';
+  el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+  observer.observe(el);
+});
+
+/* ── FORM SUBMIT ── */
+function handleSubmit(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('button[type="submit"]');
+  btn.textContent = 'Sent ✓';
+  btn.style.background = '#4caf7a';
+  btn.disabled = true;
+  setTimeout(() => {
+    btn.textContent = 'Send Enquiry';
+    btn.style.background = '';
+    btn.disabled = false;
+    e.target.reset();
+  }, 3000);
+}
+</script>
+
+</body>
+</html>
